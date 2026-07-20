@@ -1,0 +1,26 @@
+info:
+  name: Crear Pez
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://127.0.0.1:8000/api/fish
+  body:
+    type: json
+    data: |-
+      {
+        "name": "SLAPPY",
+        "species": "Pez GUPPY",
+        "water_type": "Dulces",
+        "size_cm": 2
+      }
+  auth:
+    type: bearer
+    token: 1|jGHLXUszZmGoOKOvSeeUnPGEeYFpS20LWzSePeJWdd06a5c6
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
