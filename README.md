@@ -1,58 +1,305 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
+  <table style="width:100%; border:none; background-color:transparent;">
+    <tr>
+      <td style="width:20%; text-align:left; border:none;">
+        <img src="img/iz.png" alt="Logo SEP/TecNM" width="120">
+      </td>
+      <td style="width:60%; text-align:center; border:none;">
+        <h2>TECNOLÓGICO NACIONAL DE MÉXICO</h2>
+        <h3>INSTITUTO TECNOLÓGICO DE OAXACA</h3>
+      </td>
+      <td style="width:20%; text-align:right; border:none;">
+        <img src="img/de.png" alt="Logo ITO" width="100">
+      </td>
+    </tr>
+  </table>
+<br>
+<p><b>CARRERA:</b></p>
+  <p>INGENIERÍA EN SISTEMAS COMPUTACIONALES</p>
+<br>
+<p><b>MATERIA:</b> PROGRAMACIÓN WEB</p>
+<br>
+<p><b>PRESENTA:</b></p>
+  <p><b>MEIXUEIRO CRUZ ARTURO DANIEL</b></p>
+  <p><b>MACUIXTLE GAYTAN MIGUEL ANGEL</b></p>
+<br>
+<p><b>NOMBRE DEL CATEDRÁTICO:</b> MARTINEZ NIETO ADELINA</p>
+<br>
+<p><b>ACTIVIDAD:</b> Sistema de Login y Dashboard con Validaciones</p>
+<br><br>
+</div>
+<div align="right">
+  <p>07 DE JULIO DEL 2026</p>
+</div>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# Sistema de Login y Captura de Alumnos
 
-## About Laravel
+Este proyecto consiste en un sistema web con login, registro y un dashboard para la captura de información de alumnos, incluyendo validaciones en frontend.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Explicación y Documentación
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+El proyecto utiliza CSS vanilla con variables de diseño inspiradas en YouTube (dark theme). No se emplea ningún framework CSS externo como Bootstrap.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Flujo del sistema:**
+- El usuario accede a `login.html` o `registro.html`.
+- Tras autenticación exitosa (validaciones de correo y contraseña), se guarda el email en `sessionStorage` y redirige a `index.html`.
+- En `index.html`, se recupera el usuario de sessionStorage y se muestra en el navbar.
+- El sidebar permite navegar a la sección de Captura de Alumnos.
+- El formulario de captura incluye validaciones para nombre, correo, contraseña, número de control (6 dígitos) y fecha de nacimiento.
+- Al enviar, se calcula la edad y se muestra un modal indicando si el alumno es mayor o menor de edad.
 
-## Learning Laravel
+**Métodos principales en `login.js`:**
+- `validarCorreo()`, `validarPassword()`, `alfanumerico()`, `validarLongitud()`, `calcularEdad()`, `esMayorDeEdad()`, `validarFechaLogica()`, `capitalizarNombres()`.
+- Manejo de eventos para formularios, blur validations y submit.
+- Gestión de sesión con sessionStorage.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Proceso de Creación
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 1. LOGIN
+ 
+Codigo del login simple aun no funciona por que los js no han sido creados pero los referenciamos para ahorrar tiempo, lo mismo con los estilos
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+![LOGIN](img/1CODELOGIN.png)
 
-## Agentic Development
+Pantalla del login funcionando en el navegador
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+![LOGINf](img/1LOGIN.png)
 
-```bash
-composer require laravel/boost --dev
+Login sin nada 
 
-php artisan boost:install
-```
+### 2. CODE CSS LOGIN
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Unicamente los inicios del css para el estilo del login para los colores y tipo de letra que usara
 
-## Contributing
+![CODE LOGIN](img/2CODEDELCSSPARAELLOGIN.png)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-## Code of Conduct
+### 3. PANTALLA CON LOS LABELS
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Codigo para los labels para poder poner las contraseñas y correo, aun sin funcion debido a que el js no esta hecho, todo esto pertenece a la fase de diseño
 
-## Security Vulnerabilities
+![PANTALLA CON LOS LABELS](img/3codeconloslabel.png)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+ 
+Labels en accion
 
-## License
+![PANTALLA CON LOS LABELS l](img/3pantallaconloslabels.png)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+### 4. ESTILOS PARA EL CSS
+
+CSS básico.  
+
+![ESTILOS PARA EL CSS](img/4estilosparaelcss.png)
+
+
+### 5. ESTILOS PARA LOS BOTONES Y LABELS
+**Antes:**  
+Botones sin estilo.  
+
+![ESTILOS PARA LOS BOTONES Y LABELS](img/5.png)
+
+**Después:**  
+Botones accent color.
+
+**Modificaciones:** Clases .btn-submit y estilos focus.
+
+### 6. CREACION DEL JS PARA EL ACCESO
+**Antes:**  
+Sin JS funcional.  
+
+![CREACION DEL JS PARA EL ACCESO](img/6.png)
+
+**Después:**  
+Lógica completa de login/registro.
+
+**Modificaciones:** Validaciones avanzadas.
+
+### 7. CREACION DE BOTON PARA CREAR CUENTA
+**Antes:**  
+Sin enlace a registro.  
+
+![CREACION DE BOTON PARA CREAR CUENTA](img/7.png)
+
+**Después:**  
+Link a registro.html.
+
+**Modificaciones:** Página de registro integrada.
+
+### 8. CREACION DE LOS ESTILOS PARA EL CSS
+**Antes:**  
+Estilos incompletos.  
+
+![CREACION DE LOS ESTILOS PARA EL CSS](img/8.png)
+
+**Después:**  
+CSS para navbar, sidebar y modal.
+
+**Modificaciones:** Layout completo del dashboard.
+
+### 9. CREACION DE REGISTRO HTML
+**Antes:**  
+Sin página de registro.  
+
+![CREACION DE REGISTRO HTML](img/9.png)
+
+**Después:**  
+Formulario de registro funcional.
+
+**Modificaciones:** Validaciones similares al login.
+
+### 10. CREACION DE LA METODOLOGIA EN EL JS
+**Antes:**  
+Validaciones simples.  
+
+![CREACION DE LA METODOLOGIA EN EL JS](img/10.png)
+
+**Después:**  
+Funciones completas para edad, control, etc.
+
+**Modificaciones:** Lógica del modal y cálculos.
+
+### 11. CREACION DE LAS FUNCIONES PARA LAS VALIDACIONES
+**Antes:**  
+Validaciones simples.  
+
+![CREACION DE LA METODOLOGIA EN EL JS](img/11funcionesvalidaciones.png)
+
+**Después:**  
+Funciones completas para edad, control, etc.
+
+**Modificaciones:** Lógica del modal y cálculos.
+
+### 12. CREACION LAS SECCIONES EN EL SIDEBAR
+**Antes:**  
+Validaciones simples.  
+
+![CREACION DE LA METODOLOGIA EN EL JS](img/12sidebariniciousuarios.png)
+
+**Después:**  
+Funciones completas para edad, control, etc.
+
+**Modificaciones:** Lógica del modal y cálculos.
+
+
+### 13. CREACION LA SUBSECCION DE CAPTURA EN USUARIOS
+**Antes:**  
+Validaciones simples.  
+
+![CREACION DE LA METODOLOGIA EN EL JS](img/13subseccionacciones.png)
+
+**Después:**  
+Funciones completas para edad, control, etc.
+
+**Modificaciones:** Lógica del modal y cálculos.
+
+### 14. CREACION DEL ESTILO PARA EL INDEX
+**Antes:**  
+Validaciones simples.  
+
+![CREACION DE LA METODOLOGIA EN EL JS](img/14estiloparaelindex.png)
+![CREACION DE LA METODOLOGIA EN EL JS](img/15estiloparaelindex.png)
+![CREACION DE LA METODOLOGIA EN EL JS](img/16estiloparaelindex.png)
+
+**Después:**  
+Funciones completas para edad, control, etc.
+
+**Modificaciones:** Lógica del modal y cálculos.
+
+### 15. CREACION ESTILO PARA EL SUBMENU
+**Antes:**  
+Validaciones simples.  
+
+![CREACION DE LA METODOLOGIA EN EL JS](img/17estiloparasubmenu.png)
+
+**Después:**  
+Funciones completas para edad, control, etc.
+
+**Modificaciones:** Lógica del modal y cálculos.
+
+### 16. CREACION DEL ESTILO PARA EL FORMULARIO
+Validaciones simples.  
+
+![CREACION DE LA METODOLOGIA EN EL JS](img/18estiloformulario.png)
+
+**Después:**  
+Funciones completas para edad, control, etc.
+
+**Modificaciones:** Lógica del modal y cálculos.
+
+### 17. CREACION DEL ESTILO PARA EL MODAL
+**Antes:**  
+Validaciones simples.  
+
+![CREACION DE LA METODOLOGIA EN EL JS](img/19estiloventanamodal.png)
+
+**Después:**  
+Funciones completas para edad, control, etc.
+
+**Modificaciones:** Lógica del modal y cálculos.
+
+### 18. CREACION DE LOS BOTONES DE LA SECCIONES
+**Antes:**  
+Validaciones simples.  
+
+![CREACION DE LA METODOLOGIA EN EL JS](img/20pantallaindex.png)
+
+**Después:**  
+Funciones completas para edad, control, etc.
+
+**Modificaciones:** Lógica del modal y cálculos.
+
+### 19. CREACION DE LAS CONSTANTES PARA LAS VALIDACIONES
+**Antes:**  
+Validaciones simples.  
+
+![CREACION DE LA METODOLOGIA EN EL JS](img/22constantes.png)
+
+**Después:**  
+Funciones completas para edad, control, etc.
+
+**Modificaciones:** Lógica del modal y cálculos.
+
+### 20. CREACION DE LA LOGICA PARA LAS ALERTAS DE SPAN
+**Antes:**  
+Validaciones simples.  
+
+![CREACION DE LA METODOLOGIA EN EL JS](img/23funcionesspan.png)
+
+**Después:**  
+Funciones completas para edad, control, etc.
+
+**Modificaciones:** Lógica del modal y cálculos.
+
+### 21. CREACION DE LA FUNCION PARA VALIDAR LOS DATOS
+**Antes:**  
+Validaciones simples.  
+
+![CREACION DE LA METODOLOGIA EN EL JS](img/24llamarfuncionesvalidar.png)
+
+**Después:**  
+Funciones completas para edad, control, etc.
+
+**Modificaciones:** Lógica del modal y cálculos.
+
+### 22. CREACION DE  LA METODOLOGIA DEL MODAL
+**Antes:**  
+Validaciones simples.  
+
+![CREACION DE LA METODOLOGIA EN EL JS](img/25modaljs.png)
+
+**Después:**  
+Funciones completas para edad, control, etc.
+
+**Modificaciones:** Lógica del modal y cálculos.
+
+### 22. CREACION DEL MODAL EN EL INDEX
+**Antes:**  
+Validaciones simples.  
+
+![CREACION DE LA METODOLOGIA EN EL JS](img/25modalindex.png)
+
+**Después:**  
+Funciones completas para edad, control, etc.
+
+**Modificaciones:** Lógica del modal y cálculos.
