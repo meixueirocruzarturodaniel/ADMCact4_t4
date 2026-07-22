@@ -21,285 +21,104 @@
 <br>
 <p><b>PRESENTA:</b></p>
   <p><b>MEIXUEIRO CRUZ ARTURO DANIEL</b></p>
-  <p><b>MACUIXTLE GAYTAN MIGUEL ANGEL</b></p>
 <br>
 <p><b>NOMBRE DEL CATEDRÁTICO:</b> MARTINEZ NIETO ADELINA</p>
 <br>
-<p><b>ACTIVIDAD:</b> Sistema de Login y Dashboard con Validaciones</p>
+<p><b>ACTIVIDAD:</b> Actividad 4: API REST con Laravel y Autenticación con Sanctum</p>
 <br><br>
 </div>
 <div align="right">
-  <p>07 DE JULIO DEL 2026</p>
+  <p>21 DE JULIO DEL 2026</p>
 </div>
 
-# Sistema de Login y Captura de Alumnos
+## URL PARA BRUNO
+Primero ocupamos register:
+http://66.179.93.253/ADMCact4/api/register
 
-Este proyecto consiste en un sistema web con login, registro y un dashboard para la captura de información de alumnos, incluyendo validaciones en frontend.
+DE ahi la api para crear y listar los peces
+http://66.179.93.253/ADMCact4/api/fish
 
-## Explicación y Documentación
+Y para elimar o editar los peces la misma solamente cambiando la x por la id del pez
+http://66.179.93.253/ADMCact4/api/fish/x
 
-El proyecto utiliza CSS vanilla con variables de diseño inspiradas en YouTube (dark theme). No se emplea ningún framework CSS externo como Bootstrap.
+## PARA PODER HACER LAS CONUSLTAS OCUPAMOS UN TOKEN EL CUAL ES OBTENIDO MEDIANTE UN REGISTRO DE USUARIO, SE PUEDE OCUPAR ESTE SOLAMENTE ALTERANDO LA X POR CUALQUIER COSA, ESE TOQUEN SE PEGE EN AUTH (BEAR) Y CON ESO SE PUEDE PROSEGUIR
 
-**Flujo del sistema:**
-- El usuario accede a `login.html` o `registro.html`.
-- Tras autenticación exitosa (validaciones de correo y contraseña), se guarda el email en `sessionStorage` y redirige a `index.html`.
-- En `index.html`, se recupera el usuario de sessionStorage y se muestra en el navbar.
-- El sidebar permite navegar a la sección de Captura de Alumnos.
-- El formulario de captura incluye validaciones para nombre, correo, contraseña, número de control (6 dígitos) y fecha de nacimiento.
-- Al enviar, se calcula la edad y se muestra un modal indicando si el alumno es mayor o menor de edad.
+{
+    "name": "Arturo",
+    "email": "arturox@test.com",
+    "password": "password123"
+}
 
-**Métodos principales en `login.js`:**
-- `validarCorreo()`, `validarPassword()`, `alfanumerico()`, `validarLongitud()`, `calcularEdad()`, `esMayorDeEdad()`, `validarFechaLogica()`, `capitalizarNombres()`.
-- Manejo de eventos para formularios, blur validations y submit.
-- Gestión de sesión con sessionStorage.
 
-## Proceso de Creación
-
-### 1. LOGIN
+## DEMOSTRACION DE FUNCIONAMIENTO
+### MODO LOCAL (SIN LA VPS SOLAMENTE CORRIENDO CON NUESTRO SERVER LOCAL)
+### OBTENCION DE TOKEN
  
-Codigo del login simple aun no funciona por que los js no han sido creados pero los referenciamos para ahorrar tiempo, lo mismo con los estilos
+COMO METODO DE SEGURIDAD AL MOMENTO DE REGISTRARSE EL USUARIO OBTIENE UN TOKEN CON EL CUAL PUEDE VER REALIZAR TODAS LAS CONSULTAS PROGRAMADAS EN NUESTRA API
 
-![LOGIN](img/1CODELOGIN.png)
+![TOKEN SIN VPS](img/TOKENNOVPS.png)
 
-Pantalla del login funcionando en el navegador
+### CREACION DE PEZ
+Ese token se copia y pega en cada auth para poder tener autorizacion de hacer cosas con nuestra api, la siguiente imagen pertence a la creacion de un pez en nuestra api
 
-![LOGINf](img/1LOGIN.png)
+![CREACION DE PEZ](img/CREARPEZNOVPS.png)
 
-Login sin nada 
 
-### 2. CODE CSS LOGIN
+### LISTADO DE PECES
 
-Unicamente los inicios del css para el estilo del login para los colores y tipo de letra que usara
+La siguiente imagen es la vista del pez que agregamos antes
 
-![CODE LOGIN](img/2CODEDELCSSPARAELLOGIN.png)
+![LISTA DE PECES](img/VERPEZNOVPS.png)
 
 
-### 3. PANTALLA CON LOS LABELS
+### MODIFICACION DE PEZ
 
-Codigo para los labels para poder poner las contraseñas y correo, aun sin funcion debido a que el js no esta hecho, todo esto pertenece a la fase de diseño
+La siguiente imagen es una actualizacion en nuestro pez pudiendo ser cualquier atributo, en la ruta devemos poner el id del pez que queremos modificar
 
-![PANTALLA CON LOS LABELS](img/3codeconloslabel.png)
+![MODIFICACION DEL PEZ](img/CAMBIARATRIBUTONOVPS.png)
 
- 
-Labels en accion
 
-![PANTALLA CON LOS LABELS l](img/3pantallaconloslabels.png)
+### ELIMINACION DE PEZ 
 
+Comando para eliminar el pez, al igual que el anterior debemos dar el id del pez  
 
-### 4. ESTILOS PARA EL CSS
+![ELIMINACION DEL PEZ](img/ELIMINARNOVPS.png)
 
-CSS básico.  
+### VERSION EN EL VPS 
+### OBTENCION DEL TOKEN VPS
 
-![ESTILOS PARA EL CSS](img/4estilosparaelcss.png)
+Mismo comando solamente que ahora apuntando a la vps
 
+![TOKEN CON VPS](img/tokenvps.png)
 
-### 5. ESTILOS PARA LOS BOTONES Y LABELS
-**Antes:**  
-Botones sin estilo.  
+### CREACION DEL PEZ VPS
 
-![ESTILOS PARA LOS BOTONES Y LABELS](img/5.png)
+Lo mismo que el anterior a tal grado de igual ocupar un token distinto obtenido desde el vps 
 
-**Después:**  
-Botones accent color.
+![CREACION DEL PEZ CON VPS](img/creacionvps.png)
 
-**Modificaciones:** Clases .btn-submit y estilos focus.
+### LISTADO DE PECES VPS
 
-### 6. CREACION DEL JS PARA EL ACCESO
-**Antes:**  
-Sin JS funcional.  
+La siguiente imagen es la vista del pez que agregamos antes
 
-![CREACION DEL JS PARA EL ACCESO](img/6.png)
+![LISTA DE PECES](img/listadovps.png)
 
-**Después:**  
-Lógica completa de login/registro.
 
-**Modificaciones:** Validaciones avanzadas.
+### MODIFICACION DE PEZ VPS
 
-### 7. CREACION DE BOTON PARA CREAR CUENTA
-**Antes:**  
-Sin enlace a registro.  
+La siguiente imagen es una actualizacion en nuestro pez pudiendo ser cualquier atributo, en la ruta devemos poner el id del pez que queremos modificar
 
-![CREACION DE BOTON PARA CREAR CUENTA](img/7.png)
+![MODIFICACION DEL PEZ](img/actualizacionvps.png)
 
-**Después:**  
-Link a registro.html.
+DEMOSTRACION
+![MODIFICACION DEL PEZ](img/actualizacionvps.png)
 
-**Modificaciones:** Página de registro integrada.
 
-### 8. CREACION DE LOS ESTILOS PARA EL CSS
-**Antes:**  
-Estilos incompletos.  
+### ELIMINACION DE PEZ VPS
 
-![CREACION DE LOS ESTILOS PARA EL CSS](img/8.png)
+Comando para eliminar el pez, al igual que el anterior debemos dar el id del pez  
 
-**Después:**  
-CSS para navbar, sidebar y modal.
+![ELIMINACION DEL PEZ](img/eliminarvps.png)
 
-**Modificaciones:** Layout completo del dashboard.
-
-### 9. CREACION DE REGISTRO HTML
-**Antes:**  
-Sin página de registro.  
-
-![CREACION DE REGISTRO HTML](img/9.png)
-
-**Después:**  
-Formulario de registro funcional.
-
-**Modificaciones:** Validaciones similares al login.
-
-### 10. CREACION DE LA METODOLOGIA EN EL JS
-**Antes:**  
-Validaciones simples.  
-
-![CREACION DE LA METODOLOGIA EN EL JS](img/10.png)
-
-**Después:**  
-Funciones completas para edad, control, etc.
-
-**Modificaciones:** Lógica del modal y cálculos.
-
-### 11. CREACION DE LAS FUNCIONES PARA LAS VALIDACIONES
-**Antes:**  
-Validaciones simples.  
-
-![CREACION DE LA METODOLOGIA EN EL JS](img/11funcionesvalidaciones.png)
-
-**Después:**  
-Funciones completas para edad, control, etc.
-
-**Modificaciones:** Lógica del modal y cálculos.
-
-### 12. CREACION LAS SECCIONES EN EL SIDEBAR
-**Antes:**  
-Validaciones simples.  
-
-![CREACION DE LA METODOLOGIA EN EL JS](img/12sidebariniciousuarios.png)
-
-**Después:**  
-Funciones completas para edad, control, etc.
-
-**Modificaciones:** Lógica del modal y cálculos.
-
-
-### 13. CREACION LA SUBSECCION DE CAPTURA EN USUARIOS
-**Antes:**  
-Validaciones simples.  
-
-![CREACION DE LA METODOLOGIA EN EL JS](img/13subseccionacciones.png)
-
-**Después:**  
-Funciones completas para edad, control, etc.
-
-**Modificaciones:** Lógica del modal y cálculos.
-
-### 14. CREACION DEL ESTILO PARA EL INDEX
-**Antes:**  
-Validaciones simples.  
-
-![CREACION DE LA METODOLOGIA EN EL JS](img/14estiloparaelindex.png)
-![CREACION DE LA METODOLOGIA EN EL JS](img/15estiloparaelindex.png)
-![CREACION DE LA METODOLOGIA EN EL JS](img/16estiloparaelindex.png)
-
-**Después:**  
-Funciones completas para edad, control, etc.
-
-**Modificaciones:** Lógica del modal y cálculos.
-
-### 15. CREACION ESTILO PARA EL SUBMENU
-**Antes:**  
-Validaciones simples.  
-
-![CREACION DE LA METODOLOGIA EN EL JS](img/17estiloparasubmenu.png)
-
-**Después:**  
-Funciones completas para edad, control, etc.
-
-**Modificaciones:** Lógica del modal y cálculos.
-
-### 16. CREACION DEL ESTILO PARA EL FORMULARIO
-Validaciones simples.  
-
-![CREACION DE LA METODOLOGIA EN EL JS](img/18estiloformulario.png)
-
-**Después:**  
-Funciones completas para edad, control, etc.
-
-**Modificaciones:** Lógica del modal y cálculos.
-
-### 17. CREACION DEL ESTILO PARA EL MODAL
-**Antes:**  
-Validaciones simples.  
-
-![CREACION DE LA METODOLOGIA EN EL JS](img/19estiloventanamodal.png)
-
-**Después:**  
-Funciones completas para edad, control, etc.
-
-**Modificaciones:** Lógica del modal y cálculos.
-
-### 18. CREACION DE LOS BOTONES DE LA SECCIONES
-**Antes:**  
-Validaciones simples.  
-
-![CREACION DE LA METODOLOGIA EN EL JS](img/20pantallaindex.png)
-
-**Después:**  
-Funciones completas para edad, control, etc.
-
-**Modificaciones:** Lógica del modal y cálculos.
-
-### 19. CREACION DE LAS CONSTANTES PARA LAS VALIDACIONES
-**Antes:**  
-Validaciones simples.  
-
-![CREACION DE LA METODOLOGIA EN EL JS](img/22constantes.png)
-
-**Después:**  
-Funciones completas para edad, control, etc.
-
-**Modificaciones:** Lógica del modal y cálculos.
-
-### 20. CREACION DE LA LOGICA PARA LAS ALERTAS DE SPAN
-**Antes:**  
-Validaciones simples.  
-
-![CREACION DE LA METODOLOGIA EN EL JS](img/23funcionesspan.png)
-
-**Después:**  
-Funciones completas para edad, control, etc.
-
-**Modificaciones:** Lógica del modal y cálculos.
-
-### 21. CREACION DE LA FUNCION PARA VALIDAR LOS DATOS
-**Antes:**  
-Validaciones simples.  
-
-![CREACION DE LA METODOLOGIA EN EL JS](img/24llamarfuncionesvalidar.png)
-
-**Después:**  
-Funciones completas para edad, control, etc.
-
-**Modificaciones:** Lógica del modal y cálculos.
-
-### 22. CREACION DE  LA METODOLOGIA DEL MODAL
-**Antes:**  
-Validaciones simples.  
-
-![CREACION DE LA METODOLOGIA EN EL JS](img/25modaljs.png)
-
-**Después:**  
-Funciones completas para edad, control, etc.
-
-**Modificaciones:** Lógica del modal y cálculos.
-
-### 22. CREACION DEL MODAL EN EL INDEX
-**Antes:**  
-Validaciones simples.  
-
-![CREACION DE LA METODOLOGIA EN EL JS](img/25modalindex.png)
-
-**Después:**  
-Funciones completas para edad, control, etc.
-
-**Modificaciones:** Lógica del modal y cálculos.
+DEMOSTRACION
+![ELIMINACION DEL PEZ](img/demostracioneliminacionvps.png)
